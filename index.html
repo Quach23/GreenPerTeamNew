@@ -113,18 +113,195 @@ footer .foot-mark{font-family:'UnifrakturCook',Georgia,serif;font-size:18px;colo
 }
 @media(prefers-reduced-motion:reduce){.back-top,.member,.news-card,.avatar{transition:none}}
 
+
+
+/* SGP signature colors — inspired by the supplied sketch */
+:root{
+ --sgp-sky:#79c9d8; --sgp-sky-glow:rgba(121,201,216,.22);
+ --sgp-green:#35a85e; --sgp-green-glow:rgba(53,168,94,.20);
+ --sgp-blue:#79c9d8; --sgp-blue-glow:rgba(121,201,216,.22);
+ --sgp-purple:#9b6bd6; --sgp-purple-glow:rgba(155,107,214,.22);
+}
+.sgp-signature{display:flex;justify-content:center;align-items:stretch;gap:7px;margin:0 auto 34px;max-width:920px;padding:12px 8px;isolation:isolate}
+.sgp-word{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;padding:13px clamp(12px,2.4vw,27px);border:1px solid currentColor;background:#101110;color:var(--tone);font:700 clamp(25px,5.1vw,58px)/1 'Oswald',Arial,sans-serif;letter-spacing:clamp(2px,.55vw,7px);text-shadow:2px 2px 0 #050505,0 0 13px var(--glow);box-shadow:5px 5px 0 #050505,0 0 20px var(--glow),inset 0 0 18px color-mix(in srgb,var(--tone) 9%,transparent);transition:transform .25s,box-shadow .25s}
+.sgp-word:after{content:"";position:absolute;inset:4px;border:1px solid color-mix(in srgb,var(--tone) 42%,transparent);pointer-events:none}
+.sgp-word:hover{transform:translateY(-3px);box-shadow:6px 8px 0 #050505,0 0 26px var(--glow),inset 0 0 20px color-mix(in srgb,var(--tone) 12%,transparent)}
+.sgp-skel{--tone:var(--sgp-sky);--glow:var(--sgp-sky-glow)}
+.sgp-green{--tone:var(--sgp-green);--glow:var(--sgp-green-glow)}
+.sgp-per{--tone:var(--sgp-purple);--glow:var(--sgp-purple-glow)}
+.member{--member-color:#aaa;--member-glow:rgba(255,255,255,.12);border:1px solid color-mix(in srgb,var(--member-color) 72%,#292929);box-shadow:0 0 0 1px #000,0 8px 26px var(--member-glow),inset 0 0 28px var(--member-glow)}
+.member:before{border-color:color-mix(in srgb,var(--member-color) 38%,transparent)}
+.member:after{color:var(--member-color);text-shadow:0 0 10px var(--member-glow)}
+.member.detsx{--member-color:var(--sgp-green);--member-glow:var(--sgp-green-glow)}
+.member.darkness{--member-color:var(--sgp-purple);--member-glow:var(--sgp-purple-glow)}
+.member.skelet{--member-color:var(--sgp-sky);--member-glow:var(--sgp-sky-glow)}
+.member .avatar{border-color:color-mix(in srgb,var(--member-color) 80%,#333);box-shadow:0 0 0 4px color-mix(in srgb,var(--member-color) 10%,transparent),0 0 20px var(--member-glow)}
+.member h3{ text-shadow:0 0 14px var(--member-glow)}
+.member .btn{border-color:color-mix(in srgb,var(--member-color) 70%,#555)}
+.member .btn:hover{background:var(--member-color);color:#080a09;border-color:var(--member-color)}
+.member:hover{border-color:var(--member-color);box-shadow:0 14px 35px #0009,0 0 25px var(--member-glow),inset 0 0 30px var(--member-glow)}
+.member:hover .avatar{box-shadow:0 0 0 5px color-mix(in srgb,var(--member-color) 12%,transparent),0 0 26px var(--member-glow)}
+.profile-card{border-color:var(--sgp-sky);box-shadow:0 20px 70px #000,0 0 28px rgba(121,201,216,.13)}
+@media(max-width:560px){.sgp-signature{gap:5px;padding-inline:0;margin-bottom:26px}.sgp-word{padding:12px 8px;letter-spacing:1px;font-size:clamp(19px,6vw,29px);box-shadow:3px 3px 0 #050505,0 0 13px var(--glow)}}
+@media(prefers-reduced-motion:reduce){.sgp-word{transition:none}}
+
+
+/* REDESIGN — editorial dark / neon team identity */
+:root{
+ --bg:#07080d;--paper:#f5f5f7;--muted:#9a9eaa;--line:#252936;--panel:#10131c;
+ --sgp-purple:#a56bff;--sgp-purple-glow:rgba(165,107,255,.24);
+ --sgp-sky:#68d8f4;--sgp-sky-glow:rgba(104,216,244,.22);
+ --sgp-green:#8be66d;--sgp-green-glow:rgba(139,230,109,.22);
+ --max:1220px;
+}
+html{scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 50% -20%,#202039 0,transparent 48%),#07080d;color:var(--paper);font-family:'Oswald',Arial,sans-serif;letter-spacing:.2px}
+body:before{opacity:.035;background-size:5px 5px}
+header{background:rgba(7,8,13,.82);border-bottom:1px solid #ffffff12;backdrop-filter:blur(20px)}
+nav{min-height:78px}.brand{font-size:15px;letter-spacing:2.5px}.brand span{color:var(--sgp-purple);text-shadow:0 0 18px var(--sgp-purple-glow)}
+.links{gap:clamp(12px,2.2vw,28px);font-size:11px;letter-spacing:1.8px}.links a{color:#aeb2c0;transition:color .2s}.links a:hover{color:#fff;text-decoration:none}
+.hero{min-height:650px;justify-content:flex-start;text-align:left;padding:100px 0 110px;position:relative}
+.hero:before{content:'SGP';position:absolute;right:-2%;top:50%;transform:translateY(-50%);font:700 clamp(150px,27vw,360px)/.8 'Oswald',sans-serif;letter-spacing:-.08em;color:#fff;opacity:.025;pointer-events:none}
+.hero:after{content:'';position:absolute;right:5%;top:16%;width:clamp(190px,28vw,360px);aspect-ratio:1;border:1px solid #a56bff25;border-radius:50%;box-shadow:0 0 0 35px #68d8f408,0 0 0 70px #8be66d05;pointer-events:none}
+.hero-copy{max-width:900px;z-index:1}.kicker{display:inline-flex;align-items:center;gap:12px;color:#c0a3ff;font-size:11px;letter-spacing:4px;padding:9px 13px;border:1px solid #a56bff42;background:#a56bff0b}.kicker:before{margin:0;color:var(--sgp-purple)}
+h1{font-family:'Oswald',Arial,sans-serif;font-weight:700;font-size:clamp(54px,9vw,118px);line-height:.86;letter-spacing:-.055em;margin:28px 0 24px;text-shadow:none;text-transform:uppercase;max-width:950px}
+h1 span{font-family:'Oswald',Arial,sans-serif;font-size:clamp(10px,1.1vw,13px);letter-spacing:clamp(2px,.55vw,6px);color:#9298a8;margin-top:24px;line-height:1.7}
+.lead{font-size:clamp(16px,2vw,21px);letter-spacing:2.5px;color:#d0d3dc;text-transform:none;margin-bottom:24px}.hero-meta{justify-content:flex-start;color:#828898;gap:17px}.hero-meta span+span:before{margin-right:17px;color:var(--sgp-purple)}
+.btn{border:1px solid #50576a;background:#111522;padding:13px 18px;color:#f5f5f7;letter-spacing:1.7px;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}.btn:hover{background:#f5f5f7;color:#090a10;border-color:#f5f5f7;transform:translateY(-2px)}
+.band{height:56px;border-block:1px solid #ffffff12;background:repeating-linear-gradient(135deg,#0c0e17 0 12px,#141725 12px 13px,#0c0e17 13px 25px)}.band:before{font:18px Georgia,serif;color:#b9a2ff;opacity:.55;letter-spacing:13px}.band:after{inset:7px 0;border-color:#ffffff20}
+.section{padding:94px 0}.section-head{padding-bottom:22px;margin-bottom:34px;border-bottom:1px solid #ffffff12}.eyebrow{color:#8f96a8;font-size:10px;letter-spacing:4px}h2{font-family:'Oswald',Arial,sans-serif;font-size:clamp(34px,5vw,58px);font-weight:600;letter-spacing:-1.5px;text-transform:uppercase}.note{font-size:11px;color:#8f96a8;letter-spacing:1.5px;line-height:1.7}
+.sgp-signature{display:flex;justify-content:flex-start;gap:10px;margin:0 0 30px}.sgp-word{font-family:'Oswald',Arial,sans-serif;font-weight:700;font-size:clamp(23px,3vw,36px);letter-spacing:2px;padding:12px 18px;background:#0e111b;border:1px solid var(--tone);box-shadow:0 0 22px var(--glow);transition:transform .2s,box-shadow .2s}.sgp-word:hover{transform:translateY(-3px)}
+.members{gap:18px}.member{min-height:365px;padding:28px 24px 24px;background:linear-gradient(155deg,#151a27,#0b0e16 70%);border:1px solid color-mix(in srgb,var(--member-color) 65%,#222936);border-radius:3px;box-shadow:0 14px 35px #0005,inset 0 0 40px var(--member-glow);transition:transform .28s,border-color .28s,box-shadow .28s}.member:before{inset:10px;border:1px solid color-mix(in srgb,var(--member-color) 22%,transparent)}.member:after{top:18px;letter-spacing:12px;opacity:.8}.member:hover{transform:translateY(-8px);border-color:var(--member-color);box-shadow:0 22px 48px #0009,0 0 28px var(--member-glow),inset 0 0 42px var(--member-glow)}
+.avatar{width:118px;height:118px;margin:28px auto 20px;border-radius:4px;background:linear-gradient(145deg,#151a27,#070910);border:1px solid var(--member-color);font:700 65px 'Oswald',sans-serif;color:var(--member-color);box-shadow:0 0 25px var(--member-glow);position:relative}.member h3{font:600 36px 'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;margin:2px 0 4px;color:#f5f5f7}.nick{color:#9ca3b5;font-size:12px;letter-spacing:1.8px}.role{color:var(--member-color);font-size:10px;letter-spacing:2.5px;margin:14px 0 20px}.member .btn{font-size:10px;min-width:110px}.member .btn:hover{background:var(--member-color);border-color:var(--member-color);color:#07080d}
+.principles{gap:18px}.principle{min-height:190px;padding:28px;background:linear-gradient(145deg,#151a27,#0b0e16);border:1px solid #252c3b;border-radius:3px;transition:transform .25s,border-color .25s}.principle:hover{transform:translateY(-5px);border-color:#7770a5}.principle .sigil{color:#b69aff}.principle h3{font:600 26px 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:1px}.principle p{color:#a4aaba;line-height:1.7}
+.manifesto{border-block:1px solid #ffffff16;margin-top:38px;padding:35px 0}.manifesto p{font:700 clamp(26px,5vw,55px) 'Oswald',sans-serif;letter-spacing:5px;color:#d8d1ff}.manifesto small{color:#81899a;letter-spacing:3px}
+.news-grid{gap:18px}.news-card{min-height:205px;border:1px solid #252c3b;background:linear-gradient(145deg,#151a27,#0b0e16);padding:26px;border-radius:3px;transition:transform .25s,border-color .25s}.news-card:before{width:3px;background:linear-gradient(var(--sgp-purple),var(--sgp-sky),var(--sgp-green))}.news-card:hover{border-color:#7770a5;transform:translateY(-5px)}.news-date{color:#9ba2b2;font-size:10px;letter-spacing:2px}.news-card h3{font:600 26px 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.5px}.news-card p{color:#a9afbd;line-height:1.7}
+.about{border:1px solid #292f40;border-radius:3px;padding:clamp(24px,4vw,48px);background:radial-gradient(circle at 15% 50%,#a56bff10,transparent 40%),linear-gradient(135deg,#151a27,#0b0e16)}.about-mark{font:700 clamp(35px,5vw,65px)/1.05 'Oswald',sans-serif;letter-spacing:-2px;color:#d8d1ff}.about p{font-size:clamp(15px,1.6vw,18px);color:#c0c5d0;line-height:1.8}.contactline{gap:10px}.contactline .btn:nth-child(1){border-color:#8be66d70}.contactline .btn:nth-child(2){border-color:#a56bff70}.contactline .btn:nth-child(3){border-color:#68d8f470}
+footer{border-top:1px solid #ffffff16;color:#81899a;padding:30px 0 38px}.foot-mark{color:#b8a0ff}.back-top{border:1px solid #535a6b;background:#101522;color:#fff}
+.profile-modal{background:#03040bd9;backdrop-filter:blur(12px)}.profile-card{background:linear-gradient(145deg,#171b29,#0a0d15);border:1px solid #a56bff;box-shadow:0 24px 90px #000,0 0 35px #a56bff22}.profile-card:before{color:#b99aff}.profile-card h3{font:600 38px 'Oswald',sans-serif;text-transform:uppercase}.profile-card p{color:#aeb5c5}.profile-close{color:#dfe3ed}
+@media(max-width:760px){.hero{min-height:540px;padding:75px 0 80px}.hero:after{right:-10%;top:15%;opacity:.55}.hero:before{right:-8%;top:54%;font-size:190px}.hero-copy{max-width:100%}.hero-meta{gap:12px}.hero-meta span+span:before{margin-right:12px}.section{padding:68px 0}.section-head{margin-bottom:26px}.members,.principles,.news-grid{grid-template-columns:1fr}.member{min-height:340px}.about{gap:20px}.about-mark{order:-1}.sgp-signature{gap:7px}.sgp-word{padding:10px 12px;font-size:clamp(19px,6vw,28px)}}
+@media(max-width:420px){.brand{font-size:12px;letter-spacing:1.4px}.brand span{font-size:22px}.hero{padding-top:62px}.kicker{letter-spacing:2.5px}.hero-meta{font-size:9px;letter-spacing:2px}.sgp-word{padding:9px 8px;letter-spacing:1px}.member-actions{gap:7px!important}}
+@media(prefers-reduced-motion:reduce){.member,.principle,.news-card,.btn,.sgp-word{transition:none!important}}
+
+
+
+/* BANDANA EDITION — printed cotton, paisley borders, restrained layout */
+:root{--cloth:#101014;--ink:#eee9dc;--thread:#c9c1b2}
+body{background:#101014;color:var(--ink);font-family:'Oswald',Arial,sans-serif;letter-spacing:.15px}
+body:before{opacity:.13;background-image:radial-gradient(#d9d1c2 .45px,transparent .6px);background-size:4px 4px}
+header{background:#101014;border-bottom:2px solid #d5cdbd;backdrop-filter:none}
+.brand{font-size:14px;letter-spacing:2px}.brand span{color:var(--ink);text-shadow:none}
+.links{gap:20px}.links a{color:#c8c0b1}.links a:hover{color:#fff;text-decoration:underline}
+.hero{min-height:500px;padding:74px 0 62px}
+.hero:before,.hero:after{content:none}
+.hero-copy{max-width:980px}
+.kicker{border:0;background:none;color:#c9c1b2;padding:0;letter-spacing:4px}
+.kicker:before{color:var(--ink)}
+h1{font-family:'UnifrakturCook',Georgia,serif;font-size:clamp(54px,8.5vw,112px);text-shadow:none;letter-spacing:-1px}
+h1 span{font-family:'Oswald',Arial,sans-serif;font-size:11px;letter-spacing:5px;margin-top:22px;color:#c7bfaf}
+.lead{font-family:Georgia,serif;font-size:clamp(17px,2vw,21px);font-style:italic;letter-spacing:1px;color:#d0c8b9;text-transform:none}
+.hero-meta{justify-content:center;color:#aaa292}
+.btn{background:transparent;border:1px solid #bdb4a4;color:var(--ink);border-radius:0;box-shadow:none;letter-spacing:1.5px}
+.btn:hover{background:var(--ink);color:#101014;border-color:var(--ink);box-shadow:none;transform:none}
+/* Paisley-like printed bandana strip */
+.band{height:82px;margin:0;overflow:hidden;border-block:1px solid #c9c1b2;background-color:#17171b;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='82' viewBox='0 0 104 82'%3E%3Cg fill='none' stroke='%23d7cfbf' stroke-width='1.15' opacity='.72'%3E%3Cpath d='M18 65C4 48 10 29 28 17c10-7 12-15 7-20 19 8 25 25 12 39-8 9-12 17-8 27-9-4-14-10-13-19-7 7-8 14-8 21z'/%3E%3Cpath d='M20 53c-2-12 7-18 15-24 5-4 7-9 5-14 8 8 8 17 1 24-7 7-10 12-8 20M68 14c13 4 20 13 18 24-2 9-10 12-17 8-7-4-6-12 0-16 5-3 7 0 8 3'/%3E%3Cpath d='M64 59c7-8 18-8 25-1M73 55c0-7 6-12 12-12M47 8l3 5 5 2-5 3-3 5-3-5-5-3 5-2zM91 64l2 4 4 2-4 2-2 4-2-4-4-2 4-2z'/%3E%3Ccircle cx='12' cy='10' r='2'/%3E%3Ccircle cx='55' cy='49' r='2'/%3E%3Ccircle cx='98' cy='30' r='2'/%3E%3C/g%3E%3C/svg%3E");background-size:104px 82px}
+.band:before{content:none}.band:after{inset:7px 0;border-block:1px solid #d7cfbf66}
+.section{padding:76px 0}
+.section-head{border-bottom:1px solid #625d55;padding-bottom:17px;margin-bottom:28px}
+.eyebrow,.note{color:#aaa292}
+h2{font-family:'UnifrakturCook',Georgia,serif;text-transform:none;font-weight:700;letter-spacing:0;font-size:clamp(42px,5.5vw,68px)}
+.sgp-signature{gap:0;margin-bottom:25px;border-block:1px solid #625d55;padding:12px 0}
+.sgp-word{background:none;border:0;border-right:1px solid #625d55;box-shadow:none;padding:7px 17px;border-radius:0;font-size:clamp(22px,3vw,34px);letter-spacing:2px}
+.sgp-word:last-child{border-right:0}.sgp-word:hover{transform:none;box-shadow:none;text-decoration:underline;text-underline-offset:7px}
+.members{gap:13px}
+.member{min-height:340px;padding:26px 18px 22px;background:#17171b;border:1px solid var(--member-color);border-radius:0;box-shadow:none;transition:border-color .2s}
+.member:before{inset:8px;border:1px solid color-mix(in srgb,var(--member-color) 45%,transparent)}
+.member:after{content:'✦  ❧  ✦';top:13px;color:var(--member-color);text-shadow:none;font-family:Georgia,serif}
+.member:hover{transform:none;border-color:var(--member-color);box-shadow:none}
+.avatar{width:100px;height:100px;border-radius:50%;background:#101014;border:1px solid var(--member-color);box-shadow:none;color:var(--member-color);font-family:'UnifrakturCook',Georgia,serif}
+.member:hover .avatar,.member .avatar{box-shadow:none;transform:none}
+.member h3{font-family:'UnifrakturCook',Georgia,serif;font-size:35px;text-transform:none;letter-spacing:0}
+.nick{color:#bcb4a5}.role{letter-spacing:2px}
+.member .btn{border-color:var(--member-color);background:transparent}.member .btn:hover{background:var(--member-color);color:#101014}
+.principle,.news-card,.about{background:#17171b;border:1px solid #625d55;border-radius:0;box-shadow:none}
+.principle{min-height:170px;padding:24px}.principle:hover,.news-card:hover{transform:none;border-color:#c9c1b2}
+.principle .sigil{color:#d0c8b9}.principle h3,.news-card h3{font-family:'UnifrakturCook',Georgia,serif;text-transform:none;letter-spacing:0;font-size:28px}
+.principle p,.news-card p,.about p{color:#c4bcad}
+.news-card{min-height:190px;padding:23px}.news-card:before{background:var(--sgp-purple);width:2px}.news-card:after{display:none}
+.news-date{color:#aaa292}
+.manifesto{border-block:1px solid #625d55}.manifesto p{font-family:'UnifrakturCook',Georgia,serif;font-weight:400;letter-spacing:2px;color:var(--ink)}.manifesto small{color:#aaa292}
+.about{background:#17171b;padding:clamp(24px,4vw,44px)}.about-mark{font-family:'UnifrakturCook',Georgia,serif;font-weight:700;color:var(--ink);letter-spacing:0}
+.contactline .btn{border-color:#bdb4a4}.contactline .btn:nth-child(1){border-color:var(--sgp-green)}.contactline .btn:nth-child(2){border-color:var(--sgp-purple)}.contactline .btn:nth-child(3){border-color:var(--sgp-sky)}
+footer{border-top:2px solid #c9c1b2;color:#aaa292}.foot-mark{color:#d0c8b9}
+.back-top{border:1px solid #c9c1b2;background:#17171b;color:var(--ink);border-radius:0}
+.profile-modal{background:#000d;backdrop-filter:none}.profile-card{background:#17171b;border:1px solid #c9c1b2;border-radius:0;box-shadow:8px 8px 0 #000}.profile-card:before{color:#c9c1b2}.profile-card h3{font-family:'UnifrakturCook',Georgia,serif;text-transform:none;font-size:42px}.profile-card p{color:#c4bcad}
+@media(max-width:760px){.hero{min-height:0;padding:62px 0}.section{padding:58px 0}.band{height:66px}.members,.principles,.news-grid{grid-template-columns:1fr}.member{min-height:320px}.sgp-signature{justify-content:center}.sgp-word{padding:7px 12px}.about-mark{order:-1}}
+
+
+/* COMPLETE BANDANA ART DIRECTION — unified page-wide treatment */
+:root{--cloth:#111116;--cloth-light:#1b1b22;--cream:#eee7d7;--thread:#c8bda8;--sgp-purple:#a77bd5;--sgp-sky:#79c9d8;--sgp-green:#45b878}
+html{background:var(--cloth)}
+body{background:radial-gradient(ellipse at 50% 0%,#24212a 0%,#111116 52%,#0b0b0f 100%);color:var(--cream);font-family:'Oswald',Arial,sans-serif}
+body:before{z-index:0;opacity:.1;background-image:radial-gradient(#e9dfcc .55px,transparent .7px);background-size:5px 5px}
+header,main,footer,.back-top{position:relative;z-index:1}
+header{background:#111116f2;border-bottom:1px solid #c8bda866}
+nav{min-height:76px}.brand{font-size:14px;letter-spacing:2.4px;color:var(--cream)}.brand span{color:var(--sgp-purple)}
+.links{gap:clamp(12px,2.4vw,27px)}.links a{font-size:11px;letter-spacing:1.8px;color:#c9c1b2}.links a:hover{color:#fff}
+.menu{border:1px solid var(--thread);color:var(--cream);font-size:18px}
+.hero{min-height:590px;padding:90px 0 84px;position:relative}
+.hero:before{content:'';position:absolute;inset:30px 0;background:linear-gradient(90deg,transparent,#191820cc 15%,#191820cc 85%,transparent);border-block:1px solid #c8bda844;pointer-events:none}
+.hero:after{content:'❧';position:absolute;right:5%;bottom:6%;font:clamp(90px,16vw,190px) Georgia,serif;color:#c8bda8;opacity:.08;transform:rotate(-25deg);pointer-events:none}
+.hero-copy{max-width:1000px;z-index:1}.kicker{display:inline-block;border:0;border-block:1px solid #c8bda877;padding:9px 18px;color:var(--thread);font-size:11px;letter-spacing:5px}.kicker:before{content:'✦';color:var(--sgp-purple)}
+h1{font-size:clamp(50px,9vw,116px);line-height:.98;color:var(--cream);text-shadow:2px 2px 0 #07070a;margin:26px 0 22px;overflow-wrap:anywhere}
+h1 span{font-size:clamp(9px,1.15vw,13px);letter-spacing:clamp(2px,.5vw,6px);color:var(--thread);line-height:1.7}
+.lead{font-family:Georgia,serif;font-style:italic;text-transform:none;font-size:clamp(17px,2vw,22px);letter-spacing:1px;color:#d4cbb9}
+.hero-meta{justify-content:center;gap:20px;color:#a99f8d}.hero-meta span+span:before{color:var(--sgp-purple)}
+.btn{font-family:'Oswald',Arial,sans-serif;border:1px solid var(--thread);background:#111116;color:var(--cream);padding:12px 18px;letter-spacing:1.8px;transition:background .2s,color .2s,border-color .2s}
+.hero .btn{margin-top:5px}.btn:hover{background:var(--cream);color:#111116;border-color:var(--cream)}
+.band{height:96px;border-block:1px solid #c8bda8;background-color:#191820;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='96' viewBox='0 0 144 96'%3E%3Cg fill='none' stroke='%23d7cdbb' stroke-width='1.2' opacity='.82'%3E%3Cpath d='M25 85C7 65 12 39 34 22 47 12 49 4 43 0c23 9 31 30 16 47-10 11-14 21-9 33-11-5-17-12-16-23-8 9-9 18-9 28z'/%3E%3Cpath d='M27 68c-3-15 8-23 18-31 6-5 8-11 5-18 10 10 10 21 1 30-8 8-12 15-9 24M91 15c17 4 26 15 23 29-2 11-13 15-22 9-8-5-7-15 1-20 6-4 9 0 10 4'/%3E%3Cpath d='M86 72c9-10 23-10 34-1M98 68c0-9 8-15 15-15M66 8l4 7 7 3-7 4-4 7-4-7-7-4 7-3zM129 72l3 5 5 2-5 3-3 5-3-5-5-3 5-2z'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='73' cy='55' r='2'/%3E%3Ccircle cx='136' cy='36' r='2'/%3E%3C/g%3E%3C/svg%3E");background-size:144px 96px}
+.band:before{content:none}.band:after{inset:8px 0;border-block:1px solid #d7cdbb88}
+.section{padding:82px 0}.section-head{align-items:end;border-bottom:1px solid #c8bda84d;padding-bottom:19px;margin-bottom:32px}
+.eyebrow{font-size:10px;letter-spacing:5px;color:#b8ad9a}h2{font-size:clamp(42px,6vw,72px);color:var(--cream)}.note{font-family:Georgia,serif;font-style:italic;text-transform:none;letter-spacing:.3px;line-height:1.5;color:#a99f8d}
+.sgp-signature{max-width:720px;margin:0 auto 34px;padding:13px 0;border-block:1px solid #c8bda866;justify-content:center;gap:0}
+.sgp-word{font-family:'Oswald',Arial,sans-serif;font-weight:700;font-size:clamp(21px,3vw,34px);padding:8px clamp(12px,2.5vw,28px);border:0;border-right:1px solid #c8bda866;background:transparent;box-shadow:none;letter-spacing:2px}
+.sgp-word:last-child{border:0}.sgp-skel{color:var(--sgp-sky)}.sgp-green{color:var(--sgp-green)}.sgp-per{color:var(--sgp-purple)}
+.members{gap:18px}.member{min-height:355px;padding:32px 22px 26px;background:linear-gradient(145deg,#202027,#131319);border:1px solid var(--member-color);border-radius:0;box-shadow:inset 0 0 0 7px #ffffff04;display:flex;flex-direction:column;align-items:center}
+.member:before{inset:8px;border:1px solid color-mix(in srgb,var(--member-color) 42%,transparent)}.member:after{top:17px;font-size:14px;letter-spacing:11px;color:var(--member-color)}
+.member.detsx{--member-color:#45b878}.member.darkness{--member-color:#a77bd5}.member.skelet{--member-color:#79c9d8}
+.avatar{width:112px;height:112px;margin:25px auto 18px;border:1px solid var(--member-color);background:#101015;border-radius:50%;font-size:62px;color:var(--member-color);box-shadow:0 0 0 5px color-mix(in srgb,var(--member-color) 10%,transparent)}
+.member h3{font-size:37px;color:var(--cream)}.nick{font-family:Georgia,serif;font-style:italic;color:#bdb4a4;font-size:13px}.role{color:var(--member-color);font-size:10px;letter-spacing:2.5px;margin:13px 0 18px}.member-actions{margin-top:auto}
+.member .btn{border-color:var(--member-color);background:transparent;min-width:110px}.member .btn:hover{background:var(--member-color);color:#111116;border-color:var(--member-color)}
+.principles{gap:18px}.principle{min-height:190px;padding:27px;background:linear-gradient(145deg,#202027,#141419);border:1px solid #756b5e;position:relative}.principle:after{content:'❧';position:absolute;right:14px;bottom:2px;font:48px Georgia,serif;color:#c8bda8;opacity:.09}.principle .sigil{color:var(--sgp-purple);font-size:25px}.principle h3,.news-card h3{font-size:30px;color:var(--cream)}.principle p,.news-card p{font-family:Georgia,serif;font-size:14px;line-height:1.7;color:#c4bcad}
+.manifesto{margin-top:44px;padding:35px 0;text-align:center;border-block:1px solid #c8bda866}.manifesto p{font-size:clamp(27px,5vw,52px);color:var(--sgp-purple);letter-spacing:2px}.manifesto small{letter-spacing:4px;color:#a99f8d}
+.news-grid{gap:18px}.news-card{min-height:210px;padding:26px;background:linear-gradient(145deg,#202027,#141419);border:1px solid #756b5e;position:relative}.news-card:before{width:4px;background:var(--sgp-purple)}.news-card:nth-child(2):before{background:var(--sgp-sky)}.news-card:nth-child(3):before{background:var(--sgp-green)}.news-date{color:#b6aa98;letter-spacing:2.5px}
+.about{grid-template-columns:.8fr 1.2fr;gap:42px;padding:clamp(25px,5vw,55px);background:linear-gradient(145deg,#202027,#141419);border:1px solid #756b5e;position:relative}.about:before{content:'';position:absolute;inset:9px;border:1px solid #c8bda833;pointer-events:none}.about-mark{font-size:clamp(38px,5vw,66px);color:var(--sgp-purple);position:relative;z-index:1}.about p{font-family:Georgia,serif;font-size:clamp(15px,1.5vw,18px);line-height:1.9;color:#d0c8b9;position:relative;z-index:1}
+.contactline{gap:12px}.contactline .btn:nth-child(1){border-color:var(--sgp-green)}.contactline .btn:nth-child(2){border-color:var(--sgp-purple)}.contactline .btn:nth-child(3){border-color:var(--sgp-sky)}
+footer{border-top:1px solid #c8bda866;color:#a99f8d;padding:30px 0 38px}.foot{align-items:center}.foot-mark{color:var(--sgp-purple)}footer a:hover{color:var(--cream)}
+.back-top{right:22px;bottom:22px;width:42px;height:42px;display:grid;place-items:center;background:#191820;border:1px solid var(--thread);color:var(--cream);text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s}.back-top.visible{opacity:1;pointer-events:auto}
+.profile-modal{background:#08080bdc}.profile-card{background:linear-gradient(145deg,#22212a,#111116);border:1px solid var(--sgp-purple);box-shadow:8px 8px 0 #050507;padding:32px}.profile-card:before{color:var(--sgp-purple)}.profile-card h3{color:var(--cream)}.profile-card p{font-family:Georgia,serif;color:#c8c0b1}.profile-close{font-size:28px}.profile-card .avatar{margin:12px auto 18px}
+.reveal{transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.hero{min-height:0;padding:72px 0 65px}.hero:before{inset:12px 0}.hero:after{right:-2%;bottom:0}.hero-meta{justify-content:center;gap:11px}.hero-meta span+span:before{margin-right:11px}.section{padding:60px 0}.section-head{display:block}.note{text-align:left;margin:12px 0 0}.members,.principles,.news-grid{grid-template-columns:1fr}.member{min-height:325px}.about{grid-template-columns:1fr;gap:20px}.about-mark{text-align:center}.band{height:72px}.links{background:#111116;border-bottom:1px solid var(--thread)}.sgp-signature{margin-bottom:26px}}
+@media(max-width:420px){.wrap{width:calc(100% - 30px)}nav{min-height:66px}.brand{font-size:11px;letter-spacing:1.4px}.brand span{font-size:21px}.hero{padding:58px 0}.kicker{letter-spacing:3px}h1{font-size:clamp(42px,12vw,54px);letter-spacing:-1px}h1 span{letter-spacing:1.5px}.hero-meta{font-size:9px;letter-spacing:1.5px}.section{padding:50px 0}.sgp-word{font-size:20px;padding:8px 12px}.member{padding-inline:16px}.member-actions{gap:7px}.member .btn{min-width:100px;padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.back-top{transition:none}}
+
 </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="#home"><span>✞</span> SKELGREENPERTEAM</a><div class="links" id="links"><a href="#home">Главная</a><a href="#team">Состав</a><a href="#spirit">Наш дух</a><a href="#news">Новости</a><a href="#about">О нас</a></div><button class="menu" id="menu" aria-label="Меню">☰</button></nav></header>
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
+<header><nav class="wrap"><a class="brand" href="#home"><span>✞</span> SKELGREENPERTEAM</a><div class="links" id="links"><a href="#home">Главная</a><a href="#team">Состав</a><a href="#spirit">Наш дух</a><a href="#news">Новости</a><a href="#seal">Печать</a><a href="#about">О нас</a></div><button class="menu" id="menu" aria-label="Меню">☰</button></nav></header>
 <main id="home">
 <div class="wrap hero"><div class="hero-copy"><div class="kicker">Официальная команда</div><h1>SkelGreenPerTeam<span>ПОСЛЕДНЯЯ ГОНКА · ONE CREW · ONE STORY</span></h1><p class="lead">Три участника. Два лидера. Один стиль.</p><div class="hero-meta"><span>Единство</span><span>Характер</span><span>История</span></div><a class="btn" href="#team">Наш состав ↓</a></div></div>
 <div class="band" aria-hidden="true"></div>
 <section class="section wrap reveal" id="team"><div class="section-head"><div><div class="eyebrow">The crew</div><h2>Состав команды</h2></div><p class="note">Люди, которые стоят за именем SkelGreenPerTeam.</p></div>
+<div class="sgp-signature" aria-label="Skel Green Per — фирменные цвета команды">
+  <span class="sgp-word sgp-skel">SKEL</span>
+  <span class="sgp-word sgp-green">GREEN</span>
+  <span class="sgp-word sgp-per">PER</span>
+</div>
 <div class="members">
-<article class="member reveal"><div class="avatar">D</div><h3>Detsx</h3><div class="nick">@Greendx1</div><p class="role">✞ Лидер команды</p><div class="member-actions"><button class="btn profile-open" data-profile="detsx" type="button">Профиль</button><a class="btn" href="https://t.me/Greendx1" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></article>
-<article class="member reveal"><div class="avatar">D</div><h3>Darkness</h3><div class="nick">@Per4ik</div><p class="role">✞ Лидер команды</p><div class="member-actions"><button class="btn profile-open" data-profile="darkness" type="button">Профиль</button><a class="btn" href="https://t.me/vobmy" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></article>
-<article class="member reveal"><div class="avatar">S<span class="crown">♛</span></div><h3>Skelet</h3><div class="nick">@Skeletosha16</div><p class="role">Участник команды</p><div class="member-actions"><button class="btn profile-open" data-profile="skelet" type="button">Профиль</button><a class="btn" href="https://t.me/Skeletosha16" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></article>
+<article class="member detsx reveal"><div class="avatar">D</div><h3>Detsx</h3><div class="nick">@Greendx1</div><p class="role">✞ Лидер команды</p><div class="member-actions"><button class="btn profile-open" data-profile="detsx" type="button">Профиль</button><a class="btn" href="https://t.me/Greendx1" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></article>
+<article class="member darkness reveal"><div class="avatar">D</div><h3>Darkness</h3><div class="nick">@Per4ik</div><p class="role">✞ Лидер команды</p><div class="member-actions"><button class="btn profile-open" data-profile="darkness" type="button">Профиль</button><a class="btn" href="https://t.me/vobmy" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></article>
+<article class="member skelet reveal"><div class="avatar">S<span class="crown">♛</span></div><h3>Skelet</h3><div class="nick">@Skeletosha16</div><p class="role">Участник команды</p><div class="member-actions"><button class="btn profile-open" data-profile="skelet" type="button">Профиль</button><a class="btn" href="https://t.me/Skeletosha16" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></article>
 </div></section>
 <div class="band" aria-hidden="true"></div>
 
@@ -148,10 +325,27 @@ footer .foot-mark{font-family:'UnifrakturCook',Georgia,serif;font-size:18px;colo
   </div>
 </section>
 
+<section class="section wrap reveal" id="seal">
+  <div class="team-seal">
+    <div class="seal-copy">
+      <div class="eyebrow">Official mark · SGP</div>
+      <h2>Печать команды</h2>
+      <p>Имя команды — наша общая подпись. Скопируй название или поделись страницей, чтобы показать другим SkelGreenPerTeam.</p>
+      <div class="seal-actions">
+        <button class="btn" type="button" id="copyTeam">Скопировать название</button>
+        <button class="btn" type="button" id="shareTeam">Поделиться сайтом ↗</button>
+      </div>
+    </div>
+    <div class="seal-mark" aria-label="Печать SkelGreenPerTeam">SGP</div>
+  </div>
+</section>
+
 <section class="section wrap reveal" id="about"><div class="section-head"><div><div class="eyebrow">Our story</div><h2>О команде</h2></div></div><div class="about"><div class="about-mark">✞<br>SkelGreen<br>PerTeam<br>✞</div><p>Мы — SkelGreenPerTeam. Три участника, общая история и собственный стиль. Два лидера ведут команду вперёд, а каждый участник становится частью её пути. Это только начало.</p></div><div class="contactline"><a class="btn" href="https://t.me/Greendx1" target="_blank" rel="noopener noreferrer">Detsx ↗</a><a class="btn" href="https://t.me/vobmy" target="_blank" rel="noopener noreferrer">Darkness ↗</a><a class="btn" href="https://t.me/Skeletosha16" target="_blank" rel="noopener noreferrer">Skelet ↗</a></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> SkelGreenPerTeam</span><span class="foot-mark">✞ ONE CREW · ONE STORY</span><a href="#home">Наверх ↑</a></div></footer>
 <a class="back-top" id="backTop" href="#home" aria-label="Наверх">↑</a>
+<button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Включить звуки" title="Включить звуки">♫ ЗВУК: ВЫКЛ</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('links').classList.toggle('open'));
@@ -189,6 +383,71 @@ if('IntersectionObserver' in window){
  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
 }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
 const backTop=document.getElementById('backTop');
-window.addEventListener('scroll',()=>backTop.classList.toggle('visible',window.scrollY>500),{passive:true});
+const readProgress=document.getElementById('readProgress');
+window.addEventListener('scroll',()=>{
+ backTop.classList.toggle('visible',window.scrollY>500);
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ readProgress.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';
+},{passive:true});
+
+const toast=document.getElementById('toast');
+let toastTimer;
+function showToast(message){
+ toast.textContent=message;toast.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2100);
+}
+async function copyText(value){
+ try{
+  if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(value);}
+  else{
+   const field=document.createElement('textarea');field.value=value;
+   field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);
+   field.select();document.execCommand('copy');field.remove();
+  }
+  showToast('Скопировано: '+value);
+ }catch(error){showToast('Не удалось скопировать автоматически');}
+}
+document.getElementById('copyTeam').addEventListener('click',()=>copyText('SkelGreenPerTeam'));
+// Короткие синтезированные UI-звуки: без внешних файлов и фоновой музыки.
+const soundToggle=document.getElementById('soundToggle');
+let soundsOn=false,audioContext=null;
+function playUiSound(kind='click'){
+ if(!soundsOn)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  audioContext=audioContext||new AudioCtx();
+  if(audioContext.state==='suspended')audioContext.resume();
+  const now=audioContext.currentTime;
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  const settings=kind==='open'?{freq:660,end:990,duration:.13}:{freq:420,end:310,duration:.075};
+  osc.type='sine';osc.frequency.setValueAtTime(settings.freq,now);
+  osc.frequency.exponentialRampToValueAtTime(settings.end,now+settings.duration);
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+settings.duration+.025);
+  osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+settings.duration+.03);
+ }catch(error){/* audio is optional; the page remains fully usable */}
+}
+soundToggle.addEventListener('click',()=>{
+ soundsOn=!soundsOn;
+ soundToggle.setAttribute('aria-pressed',String(soundsOn));
+ soundToggle.setAttribute('aria-label',soundsOn?'Выключить звуки':'Включить звуки');
+ soundToggle.textContent=soundsOn?'♫ ЗВУК: ВКЛ':'♫ ЗВУК: ВЫКЛ';
+ if(soundsOn)playUiSound('open');
+});
+document.addEventListener('click',event=>{
+ if(!soundsOn||event.target.closest('#soundToggle'))return;
+ if(event.target.closest('[data-profile]'))playUiSound('open');
+ else if(event.target.closest('button,a'))playUiSound('click');
+});
+
+document.getElementById('shareTeam').addEventListener('click',async()=>{
+ const shareData={title:'SkelGreenPerTeam',text:'Официальная страница SkelGreenPerTeam',url:location.href};
+ try{
+  if(navigator.share){await navigator.share(shareData);}
+  else{await copyText(location.href);}
+ }catch(error){if(error.name!=='AbortError')showToast('Не удалось открыть меню отправки');}
+});
 </script>
 </body></html>
