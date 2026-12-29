@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#090909"><meta name="description" content="SkelGreenPerTeam — три участника, два лидера, одна история. Официальная страница команды.">
 <title>SkelGreenPerTeam — Последняя гонка</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Oswald:wght@400;500;600;700&display=swap');
@@ -58,22 +58,87 @@ footer{border-top:1px solid #777;padding:25px 0 35px;color:#aaa;font-size:11px;l
 @media(max-width:760px){.news-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
+
+/* V2 — refinements in the original monochrome / gothic direction */
+:root{--paper:#f0ede5;--muted:#a9a69e;--line:#55534d;--panel:#11110f;--silver:#d8d4ca}
+::selection{background:var(--paper);color:#090909}
+a,button{-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+.brand{white-space:nowrap}
+.hero{position:relative}
+.hero:before,.hero:after{content:"✞";position:absolute;top:50%;transform:translateY(-50%);font:clamp(54px,8vw,100px) 'UnifrakturCook',Georgia,serif;color:#f0ede5;opacity:.10;pointer-events:none}
+.hero:before{left:2%}.hero:after{right:2%}
+.hero-copy{position:relative;z-index:1}
+.hero .lead{line-height:1.5}
+.hero-meta{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:0 0 28px;color:#8f8b82;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.hero-meta span+span:before{content:"✧";margin-right:24px;color:#eee}
+.btn:focus-visible,.menu:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+.btn:active{transform:translateY(1px)}
+.section{position:relative}
+.section-head{border-bottom:1px solid #ffffff20;padding-bottom:18px}
+.member{min-height:315px;display:flex;flex-direction:column;align-items:center}
+.member .role{min-height:16px}
+.member .member-actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.member .btn{min-width:104px}
+.member:hover .avatar{box-shadow:0 0 0 5px #ffffff0b,0 0 24px #ffffff1a}
+.avatar{transition:box-shadow .25s,transform .25s}
+.member:hover .avatar{transform:scale(1.035)}
+.news-card{min-height:190px;transition:transform .25s,border-color .25s,background .25s}
+.news-card:hover{transform:translateY(-4px);border-color:#ddd;background:#171715}
+.news-card:after{content:"✞";position:absolute;right:14px;bottom:-22px;font:72px 'UnifrakturCook',Georgia,serif;color:#fff;opacity:.045}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.principle{border:1px solid #55534d;padding:25px 22px;background:linear-gradient(145deg,#151513,#0b0b0a);position:relative;min-height:165px}
+.principle .sigil{font:30px 'UnifrakturCook',Georgia,serif;color:#bcb8ae}
+.principle h3{font:27px 'UnifrakturCook',Georgia,serif;margin:12px 0 7px}
+.principle p{margin:0;color:#aaa69d;font-size:13px;line-height:1.6}
+.manifesto{border-block:1px solid #777;padding:28px 0;margin-top:30px;text-align:center}
+.manifesto p{margin:0;font:clamp(20px,3vw,30px) 'UnifrakturCook',Georgia,serif;letter-spacing:1px}
+.manifesto small{display:block;margin-top:10px;color:#aaa;font-size:10px;letter-spacing:4px;text-transform:uppercase}
+.back-top{position:fixed;right:20px;bottom:20px;z-index:8;width:42px;height:42px;border:1px solid #777;background:#090909e8;color:#eee;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.25s}
+.back-top.visible{opacity:1;pointer-events:auto;transform:none}
+.profile-card{max-height:min(90vh,700px);overflow:auto}
+.profile-card .avatar{margin-top:0}
+.profile-card .profile-meta{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#888;text-align:center;margin:0 0 15px}
+.profile-card .btn{display:block;width:max-content;margin:18px auto 0}
+.profile-close{cursor:pointer}
+footer .foot{align-items:center}
+footer .foot-mark{font-family:'UnifrakturCook',Georgia,serif;font-size:18px;color:#eee;letter-spacing:1px}
+@media(max-width:760px){
+ .hero:before{left:-8px}.hero:after{right:-8px}
+ .hero-meta{gap:10px}.hero-meta span+span:before{margin-right:10px}
+ .principles{grid-template-columns:1fr}
+ .principle{min-height:0}
+ .member{min-height:0}
+ .back-top{right:12px;bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){.back-top,.member,.news-card,.avatar{transition:none}}
+
 </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="#home"><span>✞</span> SKELGREENPERTEAM</a><div class="links" id="links"><a href="#home">Главная</a><a href="#team">Состав</a><a href="#news">Новости</a><a href="#about">О нас</a></div><button class="menu" id="menu" aria-label="Меню">☰</button></nav></header>
+<header><nav class="wrap"><a class="brand" href="#home"><span>✞</span> SKELGREENPERTEAM</a><div class="links" id="links"><a href="#home">Главная</a><a href="#team">Состав</a><a href="#spirit">Наш дух</a><a href="#news">Новости</a><a href="#about">О нас</a></div><button class="menu" id="menu" aria-label="Меню">☰</button></nav></header>
 <main id="home">
-<div class="wrap hero"><div class="hero-copy"><div class="kicker">Официальная команда</div><h1>SkelGreenPerTeam<span>ПОСЛЕДНЯЯ ГОНКА · ONE CREW · ONE STORY</span></h1><p class="lead">Три участника. Два лидера. Один стиль.</p><a class="btn" href="#team">Наш состав ↓</a></div></div>
+<div class="wrap hero"><div class="hero-copy"><div class="kicker">Официальная команда</div><h1>SkelGreenPerTeam<span>ПОСЛЕДНЯЯ ГОНКА · ONE CREW · ONE STORY</span></h1><p class="lead">Три участника. Два лидера. Один стиль.</p><div class="hero-meta"><span>Единство</span><span>Характер</span><span>История</span></div><a class="btn" href="#team">Наш состав ↓</a></div></div>
 <div class="band" aria-hidden="true"></div>
 <section class="section wrap reveal" id="team"><div class="section-head"><div><div class="eyebrow">The crew</div><h2>Состав команды</h2></div><p class="note">Люди, которые стоят за именем SkelGreenPerTeam.</p></div>
 <div class="members">
-<article class="member reveal"><div class="avatar">D</div><h3>Detsx</h3><div class="nick">@Greendx1</div><p class="role">✞ Лидер команды</p><button class="btn profile-open" data-profile="detsx" type="button">Профиль</button> <a class="btn" href="https://t.me/Greendx1" target="_blank" rel="noopener noreferrer">Telegram ↗</a></article>
-<article class="member reveal"><div class="avatar">D</div><h3>Darkness</h3><div class="nick">@Per4ik</div><p class="role">✞ Лидер команды</p><button class="btn profile-open" data-profile="darkness" type="button">Профиль</button> <a class="btn" href="https://t.me/vobmy" target="_blank" rel="noopener noreferrer">Telegram ↗</a></article>
-<article class="member reveal"><div class="avatar">S<span class="crown">♛</span></div><h3>Skelet</h3><div class="nick">@Skeletosha16</div><p class="role">Участник команды</p><button class="btn profile-open" data-profile="skelet" type="button">Профиль</button> <a class="btn" href="https://t.me/Skeletosha16" target="_blank" rel="noopener noreferrer">Telegram ↗</a></article>
+<article class="member reveal"><div class="avatar">D</div><h3>Detsx</h3><div class="nick">@Greendx1</div><p class="role">✞ Лидер команды</p><div class="member-actions"><button class="btn profile-open" data-profile="detsx" type="button">Профиль</button><a class="btn" href="https://t.me/Greendx1" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></article>
+<article class="member reveal"><div class="avatar">D</div><h3>Darkness</h3><div class="nick">@Per4ik</div><p class="role">✞ Лидер команды</p><div class="member-actions"><button class="btn profile-open" data-profile="darkness" type="button">Профиль</button><a class="btn" href="https://t.me/vobmy" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></article>
+<article class="member reveal"><div class="avatar">S<span class="crown">♛</span></div><h3>Skelet</h3><div class="nick">@Skeletosha16</div><p class="role">Участник команды</p><div class="member-actions"><button class="btn profile-open" data-profile="skelet" type="button">Профиль</button><a class="btn" href="https://t.me/Skeletosha16" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></article>
 </div></section>
 <div class="band" aria-hidden="true"></div>
 
 <div class="band" aria-hidden="true"></div>
+<section class="section wrap reveal" id="spirit">
+  <div class="section-head"><div><div class="eyebrow">The spirit</div><h2>Наш характер</h2></div><p class="note">Не просто имя. Общая история и свой почерк.</p></div>
+  <div class="principles">
+    <article class="principle reveal"><div class="sigil">✧ I</div><h3>Единство</h3><p>Три участника — одна команда. Каждый занимает своё место в общей истории.</p></article>
+    <article class="principle reveal"><div class="sigil">✞ II</div><h3>Характер</h3><p>Собственный стиль, узнаваемый символ и имя, за которым стоят люди.</p></article>
+    <article class="principle reveal"><div class="sigil">♛ III</div><h3>Движение</h3><p>Команда продолжает развиваться, сохраняя свой путь и внутренний дух.</p></article>
+  </div>
+  <div class="manifesto"><p>ONE CREW · ONE STORY</p><small>SkelGreenPerTeam</small></div>
+</section>
+
 <section class="section wrap reveal" id="news">
   <div class="section-head"><div><div class="eyebrow">Updates</div><h2>Новости команды</h2></div><p class="note">Что происходит внутри SkelGreenPerTeam.</p></div>
   <div class="news-grid">
@@ -85,13 +150,12 @@ footer{border-top:1px solid #777;padding:25px 0 35px;color:#aaa;font-size:11px;l
 
 <section class="section wrap reveal" id="about"><div class="section-head"><div><div class="eyebrow">Our story</div><h2>О команде</h2></div></div><div class="about"><div class="about-mark">✞<br>SkelGreen<br>PerTeam<br>✞</div><p>Мы — SkelGreenPerTeam. Три участника, общая история и собственный стиль. Два лидера ведут команду вперёд, а каждый участник становится частью её пути. Это только начало.</p></div><div class="contactline"><a class="btn" href="https://t.me/Greendx1" target="_blank" rel="noopener noreferrer">Detsx ↗</a><a class="btn" href="https://t.me/vobmy" target="_blank" rel="noopener noreferrer">Darkness ↗</a><a class="btn" href="https://t.me/Skeletosha16" target="_blank" rel="noopener noreferrer">Skelet ↗</a></div></section>
 </main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> SkelGreenPerTeam</span><a href="#home">Наверх ↑</a></div></footer>
+<footer><div class="wrap foot"><span>© <span id="year"></span> SkelGreenPerTeam</span><span class="foot-mark">✞ ONE CREW · ONE STORY</span><a href="#home">Наверх ↑</a></div></footer>
+<a class="back-top" id="backTop" href="#home" aria-label="Наверх">↑</a>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('menu').addEventListener('click',()=>document.getElementById('links').classList.toggle('open'));
 document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
 
 <div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileName">
@@ -112,13 +176,19 @@ document.querySelectorAll('[data-profile]').forEach(btn=>btn.addEventListener('c
  document.getElementById('profileBio').textContent=p.bio;
  document.getElementById('profileAvatar').textContent=p.avatar;
  document.getElementById('profileTelegram').href=p.telegram;
- modal.classList.add('show');
+ modal.classList.add('show');document.getElementById('profileClose').focus();
 }));
 function closeProfile(){modal.classList.remove('show')}
 document.getElementById('profileClose').addEventListener('click',closeProfile);
 modal.addEventListener('click',e=>{if(e.target===modal)closeProfile()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfile()});
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+if('IntersectionObserver' in window){
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}
+ }),{threshold:.1});
+ document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
+const backTop=document.getElementById('backTop');
+window.addEventListener('scroll',()=>backTop.classList.toggle('visible',window.scrollY>500),{passive:true});
 </script>
 </body></html>
